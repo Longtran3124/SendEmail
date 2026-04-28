@@ -15,6 +15,8 @@
             crossorigin="anonymous"></script>
 </head>
 <body >
+<jsp:include page="../header.jsp" />
+
 <%
     Object obj = session.getAttribute("khachHang");
     KhachHang khachHang = null;
@@ -30,12 +32,12 @@
         baoLoi = "";
     }
 %>
-<div class="container">
-    <h1>ĐỔI MẬT KHẨU</h1>
+<div class="container mt-5">
+    <div class="text-center"><h1>ĐỔI MẬT KHẨU</h1></div>
     <span style="color: red">
 			<%=baoLoi%>
 		</span>
-        <form action="<%=request.getContextPath()%>/khach-hang" method="POST">
+    <form action="../khach-hang" method="POST">
         <input type="hidden" name="hanhDong" value="doi-mat-khau"/>
         <div class="mb-3">
             <label for="matKhauHienTai" class="form-label">Mật khẩu hiện tại</label>
@@ -53,5 +55,7 @@
     </form>
 </div>
 <%} %>
+
+<jsp:include page="../footer.jsp" />
 </body>
 </html>
